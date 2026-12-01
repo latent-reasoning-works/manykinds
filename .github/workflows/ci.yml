@@ -34,6 +34,11 @@ jobs:
           uv venv
           uv pip install ".[dev]"
 
+      - name: Type check
+        run: |
+          source .venv/bin/activate
+          ty check
+
       - name: Test
         run: |
           source .venv/bin/activate
