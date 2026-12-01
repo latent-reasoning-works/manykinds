@@ -85,7 +85,9 @@ class LabeledArray:
 
     def spec(self) -> KindSpec:
         """This array's structural signature (name + dims + coords), data-free."""
-        return KindSpec("LabeledArray", tuple(self.da.dims), tuple(self.da.coords))
+        return KindSpec(
+            "LabeledArray", tuple(map(str, self.da.dims)), tuple(map(str, self.da.coords)),
+        )
 
     @staticmethod
     def _normalize(path: str) -> str:
@@ -108,6 +110,7 @@ class LabeledArray:
         # Caller names and attrs live in the envelope, outside xarray's storage
         # conventions. Internal variable names never determine the encoding.
         storage_dims = {dim: f"dim_{i}" for i, dim in enumerate(da.dims)}
+        variables: dict[str, tuple[tuple[str, ...], np.ndarray]]
         if is_sparse:
             coo = da.data
             variables = {
