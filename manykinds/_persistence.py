@@ -3,9 +3,13 @@
 Unversioned archives are deliberately rejected: their metadata is ambiguous and
 old NPZ trails require pickle. Recreate them from trusted source data instead.
 """
-import json
+from __future__ import annotations
 
-import numpy as np
+import json
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    import numpy as np
 
 NAMESPACE = "_manykinds"
 
@@ -46,6 +50,8 @@ def validate_ids(ids: np.ndarray, name: str) -> None:
 
 
 def save_npz(path: str, kind: str, arrays: dict, provenance) -> None:
+    import numpy as np  # here, so kinds without arrays can use this module without numpy
+
     arrays = dict(arrays)
     arrays[NAMESPACE] = np.asarray(json.dumps(format_metadata(kind, "npz")))
     arrays["provenance"] = np.asarray(validate_provenance(provenance), dtype=str)

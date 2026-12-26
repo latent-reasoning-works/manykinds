@@ -93,6 +93,23 @@ def test_kind_with_its_packages_imports_without_extra():
     assert result.stdout.strip() == "ok"
 
 
+def test_tuning_session_needs_no_extra(tmp_path):
+    result = _run_blocked(
+        (*ARRAY_PACKAGES, "pandas"),
+        f"""
+        from manykinds import TuningSession
+        from manykinds.tuning_session import Step
+        path = {str(tmp_path / "s.json")!r}
+        session = TuningSession("s1", "d1", [Step({{"knn": 5}})])
+        session.serialize(path)
+        assert TuningSession.load(path) == session
+        print("ok")
+        """,
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == "ok"
+
+
 def test_extra_restores_0_1_1():
     pyproject = REPO_ROOT / "pyproject.toml"
     assert pyproject.is_file()

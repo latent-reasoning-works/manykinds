@@ -3,7 +3,8 @@
 ``Kind`` (the structural protocol), ``KindSpec`` and :mod:`manykinds.params` need no
 extra. The array kinds (``LabeledArray``, ``SparseGraph``, ``FileArtifact``, ``Table``,
 ``Sequence``) are loaded on first access; their packages come with
-``manykinds[arrays]`` or from the dependent's own dependencies.
+``manykinds[arrays]`` or from the dependent's own dependencies. ``TuningSession`` is
+loaded the same way but needs only the standard library.
 Producers construct these kinds; orchestrators type their ops against the
 protocol. See :mod:`manykinds.base` for the contract.
 """
@@ -20,6 +21,7 @@ __all__ = [
     "Sequence",
     "SparseGraph",
     "Table",
+    "TuningSession",
 ]
 
 # name -> submodule that defines it (imported on first attribute access)
@@ -29,6 +31,7 @@ _LAZY = {
     "FileArtifact": "file_artifact",
     "Table": "table",
     "Sequence": "sequence",
+    "TuningSession": "tuning_session",
 }
 
 

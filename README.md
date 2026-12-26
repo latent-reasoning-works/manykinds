@@ -14,7 +14,8 @@ inventing (or embedding) its own data contract.
 
 ## Install
 
-The checks (`Kind`, `KindSpec`, `manykinds.params`) need only the standard library:
+The checks (`Kind`, `KindSpec`, `manykinds.params`) and `TuningSession` need only the
+standard library:
 
 ```sh
 uv add manykinds
@@ -49,6 +50,12 @@ first access to it raises `ImportError` that names the kind and the extra.
   tables like AnnData `obs`/`var`. Parquet persistence (`manykinds[table]` extra, which includes `arrays`).
 - **`Sequence`** — biological sequences over an alphabet (DNA/protein), with
   optional ids. `.npz`.
+- **`TuningSession`** — one person or program tuning one subject: ordered steps (`params`
+  tried, a reference to the result, `metrics`, the words said about it) and an optional
+  approved step. Every step must have the same param names, and the approved step must exist.
+  `require("accepted", coords=("knn",))` asks for an approval and a tuned param. The contents
+  of `metrics` are not decided yet. `Step` and `Accepted` are in `manykinds.tuning_session`.
+  JSON.
 - **`KindSpec`** — a data-free structural signature (kind name + dims + coords).
   `spec_a.satisfies(spec_b)` is the plan-time mirror of `Kind.require`, so an
   orchestrator can type an op's inputs/outputs and check a chain is valid *before*
@@ -122,6 +129,8 @@ source data with this writer; there is no automatic migration or pickle
 fallback. Domain attrs already overwritten by an old writer cannot be recovered.
 Old package readers do not support this versioned format; upgrade readers and
 writers together. Table and FileArtifact persistence are unchanged.
+
+`TuningSession` JSON files carry the same `_manykinds` envelope, with encoding `json`.
 
 ## Who depends on it
 
